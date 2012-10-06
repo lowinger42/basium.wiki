@@ -14,4 +14,4 @@ Functionality
 * Automatic modification of database table columns, to the correct type
 
 More reading at
-* [Getting started](Getting-started)
+* [Getting started](wiki/Getting-started)
