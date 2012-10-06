@@ -30,35 +30,35 @@ class Contacts(basium_model.Model):
 
 Connect to the database
 
-    basium = basium_init.Basium(
-        driver='mysql', checkTables=True, 
-        conn={'host':'localhost',
-              'port':'8051', 
-              'user':'basium_user', 
-              'pass':'secret', 
-              'name': 'basium_db'}
-        )
-    basium.addClass(Contacts)
-    db = basium.start()
-    if db == None:
-        sys.exit(1)
+basium = basium_init.Basium(
+    driver='mysql', checkTables=True, 
+    conn={'host':'localhost',
+          'port':'8051', 
+          'user':'basium_user', 
+          'pass':'secret', 
+          'name': 'basium_db'}
+    )
+basium.addClass(Contacts)
+db = basium.start()
+if db == None:
+    sys.exit(1)
 
 Now Basium is ready.
 
 Create instances of the object
 
-    contact1 = Contact()
-    contact1.name = 'Anders Lowinger'
-    contact1.age = 21
+contact1 = Contact()
+contact1.name = 'Anders Lowinger'
+contact1.age = 21
 
-    contact2 = Contact()
-    contact2.name = 'Albert Einstein'
-    contact2.age = 133
+contact2 = Contact()
+contact2.name = 'Albert Einstein'
+contact2.age = 133
 
 Store the object in the database
 
-    res1 = db.store(contact1)
-    res2 = db.store(contact2)
+res1 = db.store(contact1)
+res2 = db.store(contact2)
 
 Easy, isn't it?
 
@@ -70,11 +70,11 @@ an instance of the class Contacts abobe the id is initialized to -1 (not persist
 After the db.store() the id has a positive value. If you know the ID it is very
 simple to retrieve the row.
 
-    obj = Contact()
-    obj.id = 1
-    obj = db.load(obj)
+contact = Contact()
+contact.id = 1
+contact = db.load(obj)
 
-obj now contains the customer1 stored above
+obj now contains the contact1 stored above (assuming the database table contacts was empty)
 
 ## Querys
 
@@ -89,5 +89,10 @@ for contact in contacts:
 
 This prints out all contacts in the table that is 100 years or older
 
+Query objects can be chained, the resulting query is the individual querys ANDed together.
 
+query = db.Query(db, Contact)
+query.filter('age', '>', 18).filter('age', '<', 24)
+contacts = db.load(query)
 
+Contacts now contains all the customers, where their age is over 18 and less than 24 years.
