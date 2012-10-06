@@ -2,8 +2,7 @@
 
 Basium is the latin word for Kiss, as in Keep It Simple Stupid!
 
-It is a Python object persistence framework that makes it simple to 
-load, store, query database tables from naitive Python code.
+Basium is a Python object persistence framework that makes it simple to work with  database tables from naitive Python code.
 
 Initial support is for MySQL but the database is handled in a separate
 driver so it should not be that hard to support other databases.
