@@ -1,4 +1,3 @@
-
 Create a Database, and possibly an user with permissions to work with the database.
 
 Create a class, that represents the data you want to store.
@@ -10,7 +9,7 @@ Create a class, that represents the data you want to store.
         age = basium_model.IntegerCol()
 
 
-Connect to the database
+Setup Basium, register the classes that should be persisted and start (connects to the database).
 
     basium = basium_init.Basium(
         driver='mysql', checkTables=True, 
@@ -25,9 +24,9 @@ Connect to the database
     if db == None:
        sys.exit(1)
 
-Now Basium is ready.
+Now Basium is ready to be used.
 
-Create instances of the object
+Create instances of the object .
 
     contact1 = Contact()
     contact1.name = 'Anders Lowinger'
@@ -69,7 +68,7 @@ To support more complex querys, the Query object can be used.
     for contact in contacts:
        print contact.name, contact.age
 
-This prints out all contacts in the table that is 100 years or older
+This retrieves and prints out all contacts in the table that is 100 years or older
 
 Query objects can be chained, the resulting query is the individual querys ANDed together.
 
@@ -77,4 +76,4 @@ Query objects can be chained, the resulting query is the individual querys ANDed
     query.filter('age', '>', 18).filter('age', '<', 24)
     contacts = db.load(query)
 
-Contacts now contains all the customers, where their age is over 18 and less than 24 years.
+contacts now contains a list with all the customers, where their age is over 18 and less than 24 years.
