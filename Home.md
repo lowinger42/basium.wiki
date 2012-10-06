@@ -14,3 +14,4 @@ functionality, except the database driver is called 'json' instead of 'mysql'
 The code automatically verifies the tables and the attributes, automatically
 updating the database tables if needed. This greatly simplifies the usage.
 
+[Getting started]
