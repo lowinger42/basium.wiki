@@ -61,7 +61,8 @@ contact now contains the contact1 stored above (assuming the database table cont
 
 To support more complex querys, the Query object can be used.
 
-    query = db.Query(db, Contact)
+    import basium_orm
+    query = basium_orm.Query(db, Contact)
     query.filter('age', '>=', 100)
     contacts = db.load(query)
     
@@ -72,7 +73,7 @@ This retrieves and prints out all contacts in the table that is 100 years or old
 
 Query objects can be chained, the resulting query is the individual querys ANDed together.
 
-    query = db.Query(db, Contact)
+    query = basium_orm.Query(db, Contact)
     query.filter('age', '>', 18).filter('age', '<', 24)
     contacts = db.load(query)
 
