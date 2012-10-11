@@ -15,3 +15,4 @@ Functionality
 
 More reading at
 * [Getting started](wiki/Getting-started)
+* [Remote access](wiki/Remote-access)
