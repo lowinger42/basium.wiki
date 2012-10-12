@@ -1,8 +1,9 @@
 To use the remote access functionality you need to setup a server. This can be done in
 several ways, of which two are described here.
 
-1 Apache2
-2 Python standalone
+1. Apache2
+2. Python standalone
+
 
 # Apache2
 
@@ -14,7 +15,7 @@ A typical configuration of apache:
         ServerAdmin webmaster@localhost
         ServerName basium.example.com
 
-        DocumentRoot /var/www/candor
+        DocumentRoot /var/www/basium
         WSGIScriptAlias / /var/www/basium/basium_wsgihandler.py
         WSGIDaemonProcess basium user=www-data group=www-data home=/var/www/basium/ processes=5 maximum-requests=10000
 
@@ -38,6 +39,8 @@ A typical configuration of apache:
         ErrorLog  /var/log/apache2/basium.error.log
 
     </VirtualHost>
+
+If you want to use authentification, you need to configure apache to do this.
 
 
 # Python standalone
