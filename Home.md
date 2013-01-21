@@ -16,7 +16,7 @@ Functionality
 * Automatic modification of database table columns, to the correct type
 
 More reading at
-* [Persistence](Persistence)
-* [Remote Persistence](Remote-Persistence)
-* [WSGI](WSGI)
+* [Persistence](wiki/Persistence)
+* [Remote Persistence](wiki/Remote-Persistence)
+* [WSGI](wiki/WSGI)
 
