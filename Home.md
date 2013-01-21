@@ -16,5 +16,5 @@ Functionality
 * Automatic modification of database table columns, to the correct type
 
 More reading at
-* [Getting started](wiki/Getting-started)
-* [Remote access](wiki/Remote-access)
+* [Persistence](wiki/Persistence)
+* [Remote Persistence](wiki/Remote-Persistence)
