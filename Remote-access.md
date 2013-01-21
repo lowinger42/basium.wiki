@@ -7,7 +7,7 @@ several ways, of which two are described here.
 
 # Apache2
 
-To use apache2 an included wsgi handler called basium_wsgihandler.py can be used.
+To use apache2 an included wsgi handler called basium_wsgihandler.py can be used. Assuming basium is installed at /opt/basium
 
 A typical configuration of apache:
 
@@ -16,8 +16,8 @@ A typical configuration of apache:
         ServerName basium.example.com
 
         DocumentRoot /var/www/basium
-        WSGIScriptAlias / /var/www/basium/basium_wsgihandler.py
-        WSGIDaemonProcess basium user=www-data group=www-data home=/var/www/basium/ processes=5 maximum-requests=10000
+        WSGIScriptAlias / /opt/basium/basium_wsgihandler.py
+        WSGIDaemonProcess basium user=www-data group=www-data home=/opt/basium processes=5 maximum-requests=10000
 
         # static files do not need WSGI
         <LocationMatch "Ë†(/[\w_]*/static/.*)">
