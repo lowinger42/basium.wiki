@@ -59,11 +59,16 @@ contact now contains the contact1 stored above (assuming the database table cont
 
 ## Querys
 
-To support more complex querys, the Query object can be used.
+To support more complex querys, the Query object can be used. When specifying the column that
+should be filtered on, it should be prepended with q. in front of it. Example:
+
+If you want to match on customer.age, you specify customer.q.age. The attribute customer.age
+just returns the current age, while the customer.q.age is the IntegerCol() used when defining
+the Customer class.
 
     import basium_orm
-    query = basium_orm.Query(db, Contact)
-    query.filter('age', '>=', 100)
+    query = basium_orm.Query(db)
+    query.filter(contact.q.age, '>=', 100)
     contacts = db.load(query)
     
     for contact in contacts:
@@ -73,8 +78,25 @@ This retrieves and prints out all contacts in the table that is 100 years or old
 
 Query objects can be chained, the resulting query is the individual querys ANDed together.
 
-    query = basium_orm.Query(db, Contact)
-    query.filter('age', '>', 18).filter('age', '<', 24)
+    query = basium_orm.Query(db)
+    query.filter(contact.q.age, '>', 18).filter(contact.q.age, '<', 24)
     contacts = db.load(query)
+    for contact in contacts:
+       print contact.name, contact.age
 
-contacts now contains a list with all the customers, where their age is over 18 and less than 24 years.
+This retrieves and prints out all contacts in the table that is 100 years or older, where 
+their age is over 18 and less than 24 years.
+
+You can even make it shorter, by specifying the filter directly on the constructor.
+
+    query = basium_orm.Query(db).filter(contact.q.age, '>=', 18)
+
+
+If you want to retrieve all objects, just pass the object you want to retrieve to the constructor
+
+    query = basium_orm.Query(db, customer)
+    contacts = db.load(query)
+    for contact in contacts:
+       print contact.name, contact.age
+
+This retrieves and prints all contacts.
