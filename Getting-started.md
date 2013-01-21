@@ -1,4 +1,7 @@
-Create a Database, and possibly an user with permissions to work with the database.
+# Prepare
+
+Create a Database, and possibly an user with permissions to work with the database unless
+you can use the default user 'root' (not recommended).
 
 Create a class, that represents the data you want to store.
 
@@ -9,7 +12,7 @@ Create a class, that represents the data you want to store.
         age = basium_model.IntegerCol()
 
 
-Setup Basium, register the classes that should be persisted and start (connects to the database).
+Initalize Basium and register the classes that should be persisted, and start (connects to the database).
 
     basium = basium_init.Basium(
         driver='mysql', checkTables=True, 
@@ -25,6 +28,8 @@ Setup Basium, register the classes that should be persisted and start (connects 
        sys.exit(1)
 
 Now Basium is ready to be used.
+
+## Store objects
 
 Create instances of the object .
 
@@ -43,11 +48,15 @@ Store the object in the database
 
 Easy, isn't it?
 
-There are two ways to retrieve a contact, the simple one is shown here.
+## Retrieve objects
+
+There are two ways to retrieve a contact, by example and Querys.
+
+### By example
 
 Each Class that is registred in Basium automatically gets a column called 'id'
 added, this column is the primary column, type integer and auto-assigned. When creating
-an instance of the class Contacts abobe the id is initialized to -1 (not persisted).
+an instance of the Contact class the id is initialized to -1 (not persisted).
 After the db.store() the id has a positive value. If you know the ID it is very
 simple to retrieve the row.
 
@@ -57,14 +66,15 @@ simple to retrieve the row.
 
 contact now contains the contact1 stored above (assuming the database table contacts was empty)
 
-## Querys
+### Querys
 
-To support more complex querys, the Query object can be used. When specifying the column that
-should be filtered on, it should be prepended with q. in front of it. Example:
+To support more complex filtering of object, the Query object can be used. Remember to prepend
+the coluumn that should be filtered on with q. Example:
 
-If you want to match on customer.age, you specify customer.q.age. The attribute customer.age
+If you want to match on "customer.age", you specify "customer.q.age". The attribute customer.age
 just returns the current age, while the customer.q.age is the IntegerCol() used when defining
-the Customer class.
+the Customer class and the Query object needs the instance, so it can find out what table to
+query etc.
 
     import basium_orm
     query = basium_orm.Query(db)
