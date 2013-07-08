@@ -1,7 +1,5 @@
 # Welcome to the Basium wiki!
 
-![logo](http://abundo.se/wp-content/uploads/2012/10/Logo-Abundo-Basium.png)
-
 Basium is the latin word for Kiss, as in Keep It Simple Stupid!
 
 Basium is a Python object persistence framework.
