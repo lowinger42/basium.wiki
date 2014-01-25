@@ -29,7 +29,7 @@ REST framework
 * Dynamic web page with API matching the JSON driver
 
 More reading at
-* [Persistence](wiki/Persistence)
+* [Object Persistence](wiki/Persistence)
+* [Web framework](wiki/Web framework)
 * [Remote Persistence](wiki/Remote-Persistence)
-* [WSGI](wiki/WSGI)
 
