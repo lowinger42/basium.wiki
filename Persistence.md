@@ -1,4 +1,4 @@
-# Preparation
+## Preparation
 
 Create a database, and a user with permissions to work with the database.
 
@@ -9,6 +9,7 @@ Create a class that represents the data you want to store.
     class Contacts(basium_model.Model):
         name = basium_model.VarcharCol()
         age = basium_model.IntegerCol()
+
 
 Initalize Basium and register the classes that should be persisted, and start basium. When started, the database is opened. If checkTables=True the columns and types are verified against the model Class and adjusted if needed.
 
@@ -24,6 +25,7 @@ Initalize Basium and register the classes that should be persisted, and start ba
     if not basium.start():
        sys.exit(1)
 
+
 Now Basium is ready to be used.
 
 ## Store objects
@@ -37,6 +39,7 @@ Create instances of the object .
     contact2 = Contact()
     contact2.name = 'Albert Einstein'
     contact2.age = 133
+
 
 Store the object in the database
 
@@ -67,7 +70,8 @@ contact[0] now contains the contact1 stored above (assuming the database table c
 
 Load always returns an array
 
-### Query
+
+### By query
 
 To support more complex retrieval of objects, the Query can be used. Remember to prepend
 the coluumn that should be filtered on with q. Example:
@@ -84,6 +88,7 @@ query etc.
        print contact.name, contact.age
 
 This retrieves and prints out all contacts in the table that is older than 100 years
+
 
 Query objects can contain multiple filters, the resulting query is the individual filters ANDed together.
 
@@ -110,7 +115,7 @@ If you want to retrieve all objects, just pass an instance of the Class
 
 This retrieves and prints all contacts.
 
-# Error handling
+## Error handling
 
 The db.load() and db.store() function returns an exception if there is any errors.
 
@@ -119,4 +124,4 @@ The db.load() and db.store() function returns an exception if there is any error
     except db.Error as err:
       print("Error in load(), %s" % err)
 
-err is an Exception class, that contains an integer errno, and a string errmsg. The __str__ method returns a text representation of the error that can be printed
+The err above is an Exception class that contains an integer errno and a string errmsg. The err.__str__ method returns a text representation of the error that can be printed
