@@ -1,5 +1,3 @@
-# Welcome to the Basium wiki!
-
 Basium is a
 * Python object persistence framework
 * Framework for dynamic web pages, using WSGI
