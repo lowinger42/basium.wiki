@@ -38,9 +38,11 @@ The file at /var/www/customer.py is imported, and the list() function is called
 
 An imported .py file has a number of module variables defined.
 
-db        - a reference to an open database, accessible through basium ORM
-log       - send output to the log (syslog, apache log)
-request   - data in the http request
-response  - data that should be sent back to the client
+variable | description
+--- | ---
+db       | a reference to an open database, accessible through basium ORM
+log      | send output to the log (syslog, apache log)
+request  | data in the http request
+response | data that should be sent back to the client
 
 any data sent to stdout/stderr is returned to the client
