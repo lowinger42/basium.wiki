@@ -2,7 +2,7 @@ Basium is a
 * Python object persistence framework
 * Framework for dynamic web pages, using WSGI
 
-Functionality
+### Functionality
 
 Persistence
 * Supports Python 2.6, 2.7, 3.2 and 3.3 using the same source code
