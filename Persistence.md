@@ -124,7 +124,7 @@ This retrieves and prints all contacts.
 The db.load() and db.store() function returns an exception if there is any errors.
 
     try:
-      contact = db.load(contact)
+      contact = db.load(Contact())
     except db.Error as err:
       print("Error in load(), %s" % err)
 
