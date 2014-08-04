@@ -9,7 +9,7 @@ Persistence
 * The database support is implemented in a separate driver
   * Drivers included: PostgreSQL, MySQL, sqlite and JSON (remote rest API)
 * Automatic database management
-* Table creation
+  * Table creation
   * Insertion and removal of table columns
   * Modification of table columns, to the correct type
 * object functions
