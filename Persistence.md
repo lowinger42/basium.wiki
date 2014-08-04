@@ -70,6 +70,10 @@ contact[0] now contains the contact1 stored above (assuming the database table c
 
 Load always returns an array
 
+The above can be shortened
+
+    contact = db.load(Contact(1))
+   
 
 ### By query
 
