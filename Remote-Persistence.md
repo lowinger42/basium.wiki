@@ -9,36 +9,7 @@ several ways, of which two are described here.
 
 To use apache2 an included wsgi handler called basium_wsgihandler.py can be used. Assuming basium is installed at /opt/basium
 
-A typical configuration of apache:
-
-    <VirtualHost *:80>
-        ServerAdmin webmaster@localhost
-        ServerName basium.example.com
-
-        DocumentRoot /var/www/basium
-        WSGIScriptAlias / /opt/basium/basium_wsgihandler.py
-        WSGIDaemonProcess basium user=www-data group=www-data home=/opt/basium processes=5 maximum-requests=10000
-
-        # static files do not need WSGI
-        <LocationMatch "Ë†(/[\w_]*/static/.*)">
-            Order Allow,Deny
-            Allow from all
-        </LocationMatch> 
-    
-        # everything else goes to basium via wsgi
-        <Location "/">
-            Order deny,allow
-            Allow from all
-            WSGIProcessGroup basium
-        </Location> 
-    
-        # Log. Can be disabled
-        LogFormat "%h %l %u %t \"%r\" %>s %b" common
-        LogLevel notice
-        CustomLog /var/log/apache2/basium.access.log common 
-        ErrorLog  /var/log/apache2/basium.error.log
-
-    </VirtualHost>
+A typical configuration of apache can be found at https://github.com/lowinger42/basium/blob/master/apache-site
 
 If you want to use authentification, you need to configure apache to do this.
 
