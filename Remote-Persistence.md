@@ -1,4 +1,4 @@
-To use the remote access functionality you need to setup a server. This can be done in
+To use the remote persistence functionality you need to setup a server. This can be done in
 several ways, of which two are described here.
 
 1. Apache2
