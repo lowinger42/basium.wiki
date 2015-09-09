@@ -1,26 +1,28 @@
-Basium is a
-* Python object persistence framework
-* Framework for dynamic web pages, using WSGI
+Basium is library that impements
+* Object persistence
+* Web Framework
 
 ### Functionality
 
+* Supports Python 3.2 and later
+
 Persistence
-* Supports Python 2.6, 2.7, 3.2 and 3.3 using the same source code
 * The database support is implemented in a separate driver
-  * Drivers included: PostgreSQL, MySQL, sqlite and JSON (remote rest API)
+  * Drivers included: PostgreSQL, MySQL, sqlite and JSON (remote REST API)
 * Automatic database management
   * Table creation
   * Insertion and removal of table columns
   * Modification of table columns, to the correct type
-* object functions
-  * load, with support for filtering and ordering of result
+* Functions
+  * load, with support for filter, ordering and limiting/paging of result
   * store
   * delete
   * count 
 
 Web framework
-* Full UTF-8 support
 * Python modules (pages) can be loaded dynamically. Any output generated is returned to the browser
+* Template system
+* Full UTF-8 support
 
 REST framework
 * JSON database driver
